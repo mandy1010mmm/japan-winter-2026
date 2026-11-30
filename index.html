@@ -122,6 +122,10 @@ textarea.itx{resize:none;overflow:hidden;display:block}
 .itrow .assign{flex:none;max-width:84px;padding:6px 4px;font-size:13px}
 .itrow .x{padding:2px 6px}
 .itt{flex:1;min-width:0;padding:7px 8px;line-height:1.45;word-break:break-word}
+.slotrow.mini{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;margin:0;background:none;border-radius:0;border-top:0;min-height:32px}
+.slotrow.mini .slabel{margin:0;width:auto;flex:none;white-space:nowrap;font-size:14px;font-weight:500;color:var(--sub)}
+.slotrow.mini .muted{font-size:13px;white-space:nowrap;flex:none}
+.slotrow.mini .btn{padding:3px 10px;font-size:12px}
 /* forms */
 .fld{display:block;margin:8px 0}
 .fld span{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
@@ -215,22 +219,25 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4)}
 
 /* ---------- seed ---------- */
+function itinData(){
+  var D={};
+  function d(date,city,hotel,s){D[date]={city:city,hotel:hotel,photos:[],bfast:s[0],am:s[1],lunch:s[2],pm:s[3],dinner:s[4],eve:s[5],lines:s[6]}}
+  d("2026-12-26","東京","東京風景飯店（上野）",[[], [], [], ["19：00到達"], ["拉麵 長山", "Hakata Ramen Fukuya Uguisudan", "Touei （非拉麵）"], [], []]);
+  d("2026-12-27","東京","東京風景飯店（上野）",[["椿屋珈琲 新宿茶寮", "Café AALIYA", "Petrichor Bakery and Cafe NEWoMan Shinjuku"], ["抽三麗鷗 house 整理券", "新宿店：LUMINE 新宿 2 館 2 樓"], [], ["澀谷店：澀谷 PARCO"], ["焼肉ヒロミヤ 四谷4号店", "上野太昌園 本店", "一心たん助 目黒店 (澀谷近)"], ["原宿／表參道"], ["HERE! Tokyo (早稻田)", "HARBS LUMINE EST新宿店 (地下2樓)"]]);
+  d("2026-12-28","東京 → 伊豆","Hoshino Resorts KAI Anjin",[["阿美橫丁吃東西"], ["阿美橫丁夾娃娃", "10 點拿車"], [], ["大室山(4點結束)", "仙人掌動物公園(離大室山5分鐘)"], ["飯店晚餐19:30"], [], ["熱川香蕉鱷魚園（遊園接駁車去山上咖啡廳有鱷魚大福／奶昔）"]]);
+  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",[["飯店早餐"], ["纜車熱海城和展望台（表演 11/12/13/14 點）", "和平通商店街"], ["熱海銀座商店街", "熱海布丁", "喝的巴斯克蛋糕"], ["清水公園雕像和お宮の松(日落約 16:35)"], ["おさかな食堂 生魚片"], [], []]);
+  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",[["飯店早餐"], [], [], [], [], [], ["熱海秘寶館（18禁）猴子表演 10、12 點", "銀座商店街（熱海土產店）", "熱海青葉舍／八十八良葉舍（抹茶／布丁）", "熱海清水公園雕像", "MOA 美術館"]]);
+  d("2026-12-31","東京","東京西葛西 LDK",[[], [], [], [], [], [], ["三麗鷗樂園"]]);
+  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[[], [], [], [], [], [], []]);
+  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",[[], [], [], [], [], [], ["滑雪"]]);
+  d("2027-01-03","佐久 → 東京","東京風景飯店（上野）",[[], [], [], [], [], ["還車"], []]);
+  d("2027-01-04","東京","",[[], [], [], [], [], [], []]);
+  return D;
+}
 function seed(){
-  var D={}, UENO="東京風景飯店（上野）";
-  function d(date,city,hotel,lines){D[date]={city:city,hotel:hotel,lines:lines,am:[],pm:[],eve:[],lunch:"",dinner:"",photos:[]}}
-  d("2026-12-26","東京",UENO,["晚餐"]);
-  d("2026-12-27","東京",UENO,["早上（抽三麗鷗 house 整理券）","新宿店：LUMINE 新宿 2 館 2 樓","澀谷店：澀谷 PARCO","傍晚 原宿／表參道"]);
-  d("2026-12-28","東京 → 伊豆","Hoshino Resorts KAI Anjin",["阿美橫丁吃東西","10 點拿車","熱川香蕉鱷魚園（遊園接駁車去山上咖啡廳有鱷魚大福／奶昔）","大室山"]);
-  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",["和平通商店街","熱海布丁","喝的巴斯克蛋糕","おさかな食堂（晚餐）生魚片"]);
-  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",["展望台搭纜車","熱海秘寶館（18禁）猴子表演 10、12 點","熱海城（猴子表演 11/12/13/14 點）","銀座商店街（熱海土產店）","熱海青葉舍／八十八良葉舍（抹茶／布丁）","熱海清水公園雕像","MOA 美術館"]);
-  d("2026-12-31","東京","東京西葛西 LDK",["三麗鷗樂園"]);
-  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[]);
-  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",["滑雪"]);
-  d("2027-01-03","佐久 → 東京",UENO,["晚上還車"]);
-  d("2027-01-04","東京","",[]);
-  migrateDays(D);
+  var D=itinData();
   Object.keys(D).forEach(function(k){normDay(D[k])});
-  return {title:"日本冬旅",ver:6,days:D,pack:seedPack(),outfits:{},closet:[]};
+  return {title:"日本冬旅",ver:7,days:D,pack:seedPack(),outfits:{},closet:[]};
 }
 function migrateDays(D){
   Object.keys(D).forEach(function(k){
@@ -249,7 +256,7 @@ function migrateDays(D){
   });
 }
 function allItems(o){
-  normDay(o); return o.am.concat(o.lunch,o.pm,o.dinner,o.eve,o.lines);
+  normDay(o); return o.bfast.concat(o.am,o.lunch,o.pm,o.dinner,o.eve,o.lines);
 }
 function seedPack(){
   var L=[
@@ -285,6 +292,14 @@ function load(){
           if(!has("大室山")) d28.lines.push("大室山");
         }
         o.ver=6;
+      }
+      if(o.ver<7){
+        o.daysBackup=JSON.stringify(o.days);
+        var nd=itinData();
+        Object.keys(nd).forEach(function(k){var od=o.days[k]; if(od&&od.photos&&od.photos.length) nd[k].photos=od.photos});
+        Object.keys(o.days).forEach(function(k){if(!nd[k]) nd[k]=o.days[k]});
+        Object.keys(nd).forEach(function(k){normDay(nd[k])});
+        o.days=nd; o.ver=7;
       }
       return Object.assign(seed(),o);
     }}}catch(e){}
@@ -490,11 +505,12 @@ function dayView(){
   return h;
 }
 function fmtLine(l){return esc(l)}
-var PSLOTS=[["am","早上","list",""],["lunch","午餐","one","餐廳或想吃的東西"],["pm","下午","list",""],["dinner","晚餐","one","餐廳或想吃的東西"],["eve","晚上","list",""]];
-var MV_SLOTS=[["lines","待安排"],["am","早上"],["lunch","午餐"],["pm","下午"],["dinner","晚餐"],["eve","晚上"]];
-var MV_LABEL={lines:"待安排",am:"早上",lunch:"午餐",pm:"下午",dinner:"晚餐",eve:"晚上"};
-function normDay(o){["am","lunch","pm","dinner","eve","lines"].forEach(function(k){var v=o[k];if(typeof v==="string")o[k]=v?[v]:[];else if(!Array.isArray(v))o[k]=[]})}
+var PSLOTS=[["bfast","早餐","one","餐廳或想吃的東西"],["am","早上","list",""],["lunch","午餐","one","餐廳或想吃的東西"],["pm","下午","list",""],["dinner","晚餐","one","餐廳或想吃的東西"],["eve","晚上","list",""]];
+var MV_SLOTS=[["lines","待安排"],["bfast","早餐"],["am","早上"],["lunch","午餐"],["pm","下午"],["dinner","晚餐"],["eve","晚上"]];
+var MV_LABEL={lines:"待安排",bfast:"早餐",am:"早上",lunch:"午餐",pm:"下午",dinner:"晚餐",eve:"晚上"};
+function normDay(o){["bfast","am","lunch","pm","dinner","eve","lines"].forEach(function(k){var v=o[k];if(typeof v==="string")o[k]=v?[v]:[];else if(!Array.isArray(v))o[k]=[]})}
 function itemRow(slot,i,text){
+  if(!editing) return '<div class="itrow"><div class="itt">'+esc(text)+'</div></div>';
   var body=editing
     ? '<textarea class="itx" rows="1" data-it="'+slot+'" data-i="'+i+'" aria-label="項目內容">'+esc(text)+'</textarea>'
     : '<div class="itt">'+esc(text)+'</div>';
@@ -506,6 +522,18 @@ function itemRow(slot,i,text){
   return h+'</optgroup></select><button class="x" data-act="it-del" data-slot="'+slot+'" data-i="'+i+'" '+(perm?'data-confirm="1" aria-label="刪除"':'aria-label="退回待安排"')+'>×</button></div>';
 }
 function addRow(slot,ph){return '<div class="itrow"><input class="itx add" data-addin="'+slot+'" placeholder="'+ph+'" enterkeyhint="done"><button class="btn sm" data-act="it-add" data-slot="'+slot+'">＋</button></div>'}
+var openSlots={};
+function slotBlock(k,label,meal,o){
+  var items=o[k], open=items.length||(editing&&openSlots[DAY+":"+k]);
+  if(!open){
+    if(!editing) return '<div class="slotrow mini"><span class="slabel">'+label+'</span><span class="muted">未安排</span></div>';
+    return '<div class="slotrow mini"><span class="slabel">'+label+'</span><button class="btn sm" data-act="slot-open" data-slot="'+k+'">＋ 新增</button></div>';
+  }
+  var h='<div class="slotrow'+(meal?" meal":"")+'"><div class="slabel">'+label+'</div><div class="sbody">';
+  items.forEach(function(tx,i){h+=itemRow(k,i,tx)});
+  if(editing) h+=addRow(k,items.length?"再新增一項":"輸入後按＋");
+  return h+'</div></div>';
+}
 function dayPlan(o){
   normDay(o);
   var h='<article class="card" style="--c:'+colorOn(DAY)+'">';
@@ -516,23 +544,16 @@ function dayPlan(o){
     h+='<div class="hotel"><i>當晚住宿</i>'+(o.hotel?esc(o.hotel):'<span class="muted">尚未填寫</span>')+'</div>';
   }
   h+='<div class="tl">';
-  PSLOTS.forEach(function(s){
-    var k=s[0], meal=(k==="lunch"||k==="dinner");
-    h+='<div class="slotrow'+(meal?" meal":"")+'"><div class="slabel">'+s[1]+'</div><div class="sbody">';
-    o[k].forEach(function(tx,i){h+=itemRow(k,i,tx)});
-    if(editing) h+=addRow(k,o[k].length?"再新增一項":"輸入後按＋");
-    else if(!o[k].length) h+='<div class="muted" style="padding:4px 8px">尚未安排</div>';
-    h+='</div></div>';
-  });
-  if(o.lines.length||editing){
-    h+='<div class="slotrow"><div class="slabel">待安排</div><div class="sbody">';
-    o.lines.forEach(function(tx,i){h+=itemRow("lines",i,tx)});
-    if(editing) h+=addRow("lines","想去但還沒決定時段的地方");
-    h+='</div></div>';
+  PSLOTS.forEach(function(s){var k=s[0]; h+=slotBlock(k,s[1],(k==="bfast"||k==="lunch"||k==="dinner"),o)});
+  if(o.lines.length||editing) h+=slotBlock("lines","待安排",false,o);
+  h+='</div>';
+  var ph=o.photos||[];
+  if(ph.length||editing){
+    h+='<div class="thumbs">';
+    ph.forEach(function(p){h+='<button class="thumb" data-act="view" data-kind="day" data-pid="'+p+'" aria-label="查看照片"><img data-pid="'+p+'" alt="行程照片"></button>'});
+    if(editing) h+='<label class="addp sq">＋ 照片<input type="file" accept="image/*" multiple data-up="day" data-d="'+DAY+'"></label>';
+    h+='</div>';
   }
-  h+='</div><div class="thumbs">';
-  (o.photos||[]).forEach(function(p){h+='<button class="thumb" data-act="view" data-kind="day" data-pid="'+p+'" aria-label="查看照片"><img data-pid="'+p+'" alt="行程照片"></button>'});
-  h+='<label class="addp sq">＋ 照片<input type="file" accept="image/*" multiple data-up="day" data-d="'+DAY+'"></label></div>';
   if(editing) h+='<div class="actions"><button class="btn primary sm" data-act="day-done">儲存</button><button class="btn sm danger" data-act="day-del" data-confirm="1">刪除這一天</button></div>';
   return h+'</article>';
 }
@@ -632,7 +653,7 @@ function tabsView(){
 }
 function overlayView(){
   if(!lightbox) return "";
-  var del=lightbox.kind==="day"?'<button class="btn sm danger" data-act="photo-del" data-confirm="1">刪除這張</button>':"";
+  var del=(lightbox.kind==="day"&&editing)?'<button class="btn sm danger" data-act="photo-del" data-confirm="1">刪除這張</button>':"";
   return '<div class="lb" data-act="lb-close"><img data-pid="'+lightbox.pid+'" alt="照片"><div class="actions"><button class="btn sm" data-act="lb-close">關閉</button>'+del+'</div></div>';
 }
 
@@ -674,6 +695,7 @@ document.addEventListener("click",function(e){
     save(); render(); return;
   }
   if(a==="it-add"){addIt(el.dataset.slot); return}
+  if(a==="slot-open"){openSlots[DAY+":"+el.dataset.slot]=true; render(); var ai=document.querySelector('[data-addin="'+el.dataset.slot+'"]'); if(ai) ai.focus(); return}
   if(a==="undo"){var us=undoStack.pop(); if(us){S.days=JSON.parse(us); save(); render(); toast("已復原")} else $("#toast").hidden=true; return}
   if(a==="scan"){scanMissing(); render(); return}
   if(a==="restore"){
@@ -815,7 +837,7 @@ function seedCloset(){
 
 var scanRes=null;
 function scanMissing(){
-  var seedS=seed(), keys=["am","lunch","pm","dinner","eve","lines"], where={};
+  var seedS=seed(), keys=["bfast","am","lunch","pm","dinner","eve","lines"], where={};
   Object.keys(S.days).forEach(function(d){var o=S.days[d]; normDay(o); keys.forEach(function(k){o[k].forEach(function(x){(where[x]=where[x]||[]).push(md(d)+" "+MV_LABEL[k])})})});
   var found=[],missing=[];
   Object.keys(seedS.days).sort().forEach(function(d){
