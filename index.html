@@ -223,21 +223,21 @@ function itinData(){
   var D={};
   function d(date,city,hotel,s){D[date]={city:city,hotel:hotel,photos:[],bfast:s[0],am:s[1],lunch:s[2],pm:s[3],dinner:s[4],eve:s[5],lines:s[6]}}
   d("2026-12-26","東京","東京風景飯店（上野）",[[], [], [], ["19：00到達"], ["拉麵 長山", "Hakata Ramen Fukuya Uguisudan", "Touei （非拉麵）"], [], []]);
-  d("2026-12-27","東京","東京風景飯店（上野）",[["椿屋珈琲 新宿茶寮", "Café AALIYA", "Petrichor Bakery and Cafe NEWoMan Shinjuku"], ["抽三麗鷗 house 整理券", "新宿店：LUMINE 新宿 2 館 2 樓"], [], ["澀谷店：澀谷 PARCO"], ["焼肉ヒロミヤ 四谷4号店", "上野太昌園 本店", "一心たん助 目黒店 (澀谷近)"], ["原宿／表參道"], ["HERE! Tokyo (早稻田)", "HARBS LUMINE EST新宿店 (地下2樓)"]]);
+  d("2026-12-27","東京","東京風景飯店（上野）",[["椿屋珈琲 新宿茶寮", "Café AALIYA", "Petrichor Bakery and Cafe NEWoMan Shinjuku"], ["抽三麗鷗 house 整理券", "新宿店：LUMINE 新宿 2 館 2 樓"], [], ["澀谷店：澀谷 PARCO"], [], ["原宿／表參道"], ["HERE! Tokyo (早稻田)", "HARBS LUMINE EST新宿店 (地下2樓)", "焼肉ヒロミヤ 四谷4号店", "上野太昌園 本店", "一心たん助 目黒店 (澀谷近)"]]);
   d("2026-12-28","東京 → 伊豆","Hoshino Resorts KAI Anjin",[["阿美橫丁吃東西"], ["阿美橫丁夾娃娃", "10 點拿車"], [], ["大室山(4點結束)", "仙人掌動物公園(離大室山5分鐘)"], ["飯店晚餐19:30"], [], ["熱川香蕉鱷魚園（遊園接駁車去山上咖啡廳有鱷魚大福／奶昔）"]]);
-  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",[["飯店早餐"], ["纜車熱海城和展望台（表演 11/12/13/14 點）", "和平通商店街"], ["熱海銀座商店街", "熱海布丁", "喝的巴斯克蛋糕"], ["清水公園雕像和お宮の松(日落約 16:35)"], ["おさかな食堂 生魚片"], [], []]);
-  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",[["飯店早餐"], [], [], [], [], [], ["熱海秘寶館（18禁）猴子表演 10、12 點", "銀座商店街（熱海土產店）", "熱海青葉舍／八十八良葉舍（抹茶／布丁）", "熱海清水公園雕像", "MOA 美術館"]]);
-  d("2026-12-31","東京","東京西葛西 LDK",[[], [], [], [], [], [], ["三麗鷗樂園"]]);
-  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[[], [], [], [], [], [], []]);
-  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",[[], [], [], [], [], [], ["滑雪"]]);
-  d("2027-01-03","佐久 → 東京","東京風景飯店（上野）",[[], [], [], [], [], ["還車"], []]);
+  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",[["飯店早餐"], ["纜車熱海城和展望台（表演 11/12/13/14 點）", "和平通商店街"], ["熱海銀座商店街", "おさかな食堂", "熱海布丁", "喝的巴斯克蛋糕"], ["清水公園雕像和お宮の松(日落約 16:35)"], [], [], ["熱海秘寶館（18禁）猴子表演 10、12 點"]]);
+  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",[["飯店早餐"], ["MOA 美術館", "熱海青葉舍／八十八良葉舍"], ["囲炉茶屋", "まぐろや"], [], [], [], []]);
+  d("2026-12-31","東京","東京西葛西 LDK",[[], ["三麗鷗樂園"], [], ["三麗鷗樂園"], ["七輪燒肉 安安 西葛西店"], [], []]);
+  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], [], []]);
+  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], [], []]);
+  d("2027-01-03","佐久 → 東京","東京風景飯店（上野）",[[], ["滑雪"], [], ["滑雪"], [], ["還車"], []]);
   d("2027-01-04","東京","",[[], [], [], [], [], [], []]);
   return D;
 }
 function seed(){
   var D=itinData();
   Object.keys(D).forEach(function(k){normDay(D[k])});
-  return {title:"日本冬旅",ver:7,days:D,pack:seedPack(),outfits:{},closet:[]};
+  return {title:"日本冬旅",ver:8,days:D,pack:seedPack(),outfits:{},closet:[]};
 }
 function migrateDays(D){
   Object.keys(D).forEach(function(k){
@@ -293,13 +293,13 @@ function load(){
         }
         o.ver=6;
       }
-      if(o.ver<7){
+      if(o.ver<8){
         o.daysBackup=JSON.stringify(o.days);
         var nd=itinData();
         Object.keys(nd).forEach(function(k){var od=o.days[k]; if(od&&od.photos&&od.photos.length) nd[k].photos=od.photos});
         Object.keys(o.days).forEach(function(k){if(!nd[k]) nd[k]=o.days[k]});
         Object.keys(nd).forEach(function(k){normDay(nd[k])});
-        o.days=nd; o.ver=7;
+        o.days=nd; o.ver=8;
       }
       return Object.assign(seed(),o);
     }}}catch(e){}
