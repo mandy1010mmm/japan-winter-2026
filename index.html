@@ -12,7 +12,7 @@
   --bg:#EDF1F3; --card:#FFFFFF; --ink:#18232E; --sub:#5B6B79; --line:#D5DDE2;
   --accent:#1F6F78; --accent-soft:#DCEDEE; --on-accent:#FFFFFF;
   --band:#1B2C3A; --on-band:#F2F6F8; --band-sub:#9FB3C2;
-  --danger:#B23A4E; --field:#F5F8F9;
+  --danger:#B23A4E; --field:#F5F8F9; --yel:#FFF3BF; --blue:#D6ECFA;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",system-ui,sans-serif;
   box-sizing:border-box;
@@ -25,14 +25,14 @@
     --bg:#0E151B; --card:#17222B; --ink:#E8EEF2; --sub:#92A4B1; --line:#263541;
     --accent:#5BB5BE; --accent-soft:#1B3238; --on-accent:#0E151B;
     --band:#14212C; --on-band:#F2F6F8; --band-sub:#8FA5B5;
-    --danger:#E5758A; --field:#101A21; color-scheme:dark;
+    --danger:#E5758A; --field:#101A21; --yel:#3B3516; --blue:#183446; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E151B; --card:#17222B; --ink:#E8EEF2; --sub:#92A4B1; --line:#263541;
   --accent:#5BB5BE; --accent-soft:#1B3238; --on-accent:#0E151B;
   --band:#14212C; --on-band:#F2F6F8; --band-sub:#8FA5B5;
-  --danger:#E5758A; --field:#101A21; color-scheme:dark;
+  --danger:#E5758A; --field:#101A21; --yel:#3B3516; --blue:#183446; color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -109,7 +109,23 @@ main{padding:16px}
 .sbody{flex:1;min-width:0}
 .sbody .lines{margin:0}
 .sbody .lines li{padding:3px 0;border-top:0}
-.slotrow.meal{background:var(--accent-soft);border-radius:10px;padding:10px;margin:4px 0;border-top:0}
+.slotrow.meal{background:var(--blue);border-radius:10px;padding:10px;margin:4px 0;border-top:0}
+.slotrow.act{background:var(--yel);border-radius:10px;padding:10px;margin:4px 0;border-top:0}
+.rv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 8px 6px;font-size:14px}
+.rvb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px}
+.rvb.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.rv input{width:150px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;font-size:16px}
+.fbox{background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:0 0 8px;font-size:15px}
+.frow{display:flex;gap:6px;margin-top:6px}
+.frow input{min-width:0;flex:1;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 10px}
+.frow input:first-child{flex:0 0 36%}
+.who{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--accent);margin:4px 0 10px}
+.who+.slot{margin-top:0}
+.slot+.who{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.item.edit{cursor:default}
+.item.edit .itx{border:1px solid var(--line);background:var(--field)}
+.cat-h.edit{display:block;padding:10px 14px}
+.cat-h.edit input{width:100%;font-family:var(--serif);font-size:18px;font-weight:700;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:6px 8px}
 .muted{color:var(--sub);font-size:14px}
 .fld textarea.short{min-height:72px}
 .slotrow{display:block}
@@ -223,13 +239,13 @@ function itinData(){
   var D={};
   function d(date,city,hotel,s){D[date]={city:city,hotel:hotel,photos:[],bfast:s[0],am:s[1],lunch:s[2],pm:s[3],dinner:s[4],eve:s[5],lines:s[6]}}
   d("2026-12-26","東京","東京風景飯店（上野）",[[], [], [], ["19：00到達"], ["拉麵 長山", "Hakata Ramen Fukuya Uguisudan", "Touei （非拉麵）"], [], []]);
-  d("2026-12-27","東京","東京風景飯店（上野）",[["椿屋珈琲 新宿茶寮", "Café AALIYA", "Petrichor Bakery and Cafe NEWoMan Shinjuku"], ["抽三麗鷗 house 整理券", "新宿店：LUMINE 新宿 2 館 2 樓"], [], ["澀谷店：澀谷 PARCO"], [], ["原宿／表參道"], ["HERE! Tokyo (早稻田)", "HARBS LUMINE EST新宿店 (地下2樓)", "焼肉ヒロミヤ 四谷4号店", "上野太昌園 本店", "一心たん助 目黒店 (澀谷近)"]]);
-  d("2026-12-28","東京 → 伊豆","Hoshino Resorts KAI Anjin",[["阿美橫丁吃東西"], ["阿美橫丁夾娃娃", "10 點拿車"], [], ["大室山(4點結束)", "仙人掌動物公園(離大室山5分鐘)"], ["飯店晚餐19:30"], [], ["熱川香蕉鱷魚園（遊園接駁車去山上咖啡廳有鱷魚大福／奶昔）"]]);
-  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",[["飯店早餐"], ["纜車熱海城和展望台（表演 11/12/13/14 點）", "和平通商店街"], ["熱海銀座商店街", "おさかな食堂", "熱海布丁", "喝的巴斯克蛋糕"], ["清水公園雕像和お宮の松(日落約 16:35)"], [], [], ["熱海秘寶館（18禁）猴子表演 10、12 點"]]);
-  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",[["飯店早餐"], ["MOA 美術館", "熱海青葉舍／八十八良葉舍"], ["囲炉茶屋", "まぐろや"], [], [], [], []]);
+  d("2026-12-27","東京","東京風景飯店（上野）",[["椿屋珈琲 新宿茶寮", "Café AALIYA", "Petrichor Bakery and Cafe NEWoMan Shinjuku"], ["抽三麗鷗 house 整理券", "新宿店：LUMINE 新宿 2 館 2 樓"], [], ["澀谷店：澀谷 PARCO"], ["WAGYUSUKIYAKI GOKU 18：00"], ["原宿／表參道"], ["HERE! Tokyo (早稻田)", "HARBS LUMINE EST新宿店 (地下2樓)", "焼肉ヒロミヤ 四谷4号店", "上野太昌園 本店", "一心たん助 目黒店 (澀谷近)"]]);
+  d("2026-12-28","東京 → 伊豆","Hoshino Resorts KAI Anjin",[["阿美橫丁吃東西"], ["阿美橫丁夾娃娃", "10 點拿車"], [], ["大室山(4點結束)", "仙人掌動物公園(離大室山5分鐘)"], ["飯店晚餐19:30"], ["Nishimatsuya 西松屋 伊東川奈店", "Fashion Center Shimamura Ito ファッションセンターしまむら 伊東店"], ["熱川香蕉鱷魚園（遊園接駁車去山上咖啡廳有鱷魚大福／奶昔）"]]);
+  d("2026-12-29","伊豆 → 熱海","Atami Hotel Nagisakan",[["飯店早餐"], ["纜車熱海城和展望台（表演 11/12/13/14 點）", "和平通商店街"], ["熱海銀座商店街", "おさかな食堂（11號碼牌）", "熱海布丁", "喝的巴斯克蛋糕"], ["清水公園雕像和お宮の松(日落約 16:35)"], ["和食餐廳 熱海碧 17：30"], [], ["熱海秘寶館（18禁）猴子表演 10、12 點"]]);
+  d("2026-12-30","熱海 → 東京","東京西葛西 LDK",[["飯店早餐"], ["MOA 美術館", "熱海青葉舍／八十八良葉舍"], ["囲炉茶屋", "まぐろや"], [], [], ["Fashion Center Shimamura ファッションセンターしまむら ホームズ葛西店"], ["Nishimatsuya 西松屋 ホームズ葛西店"]]);
   d("2026-12-31","東京","東京西葛西 LDK",[[], ["三麗鷗樂園"], [], ["三麗鷗樂園"], ["七輪燒肉 安安 西葛西店"], [], []]);
-  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], [], []]);
-  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], [], []]);
+  d("2027-01-01","東京 → 佐久","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], ["ファッションセンターしまむら 佐久店", "Birthday ベビー・子供用品バースデイ 佐久店", "西松屋 佐久店 西松屋 新佐久平店", "ドン・キホーテ 佐久平店"], []]);
+  d("2027-01-02","佐久（滑雪）","Hotel Route-Inn Grand Saku",[[], ["滑雪"], [], ["滑雪"], [], [], ["すじそば専門店 藤丸商店 （拉麵/炒飯）", "Deppari 居酒屋 でっぱり"]]);
   d("2027-01-03","佐久 → 東京","東京風景飯店（上野）",[[], ["滑雪"], [], ["滑雪"], [], ["還車"], []]);
   d("2027-01-04","東京","",[[], [], [], [], [], [], []]);
   return D;
@@ -237,7 +253,7 @@ function itinData(){
 function seed(){
   var D=itinData();
   Object.keys(D).forEach(function(k){normDay(D[k])});
-  return {title:"日本冬旅",ver:8,days:D,pack:seedPack(),outfits:{},closet:[]};
+  return {title:"伊豆舔蛋蛋",ver:9,days:D,pack:seedPack(),outfits:{},closet:[]};
 }
 function migrateDays(D){
   Object.keys(D).forEach(function(k){
@@ -301,6 +317,7 @@ function load(){
         Object.keys(nd).forEach(function(k){normDay(nd[k])});
         o.days=nd; o.ver=8;
       }
+      if(o.ver<9){o.ver=9} /* v9：只更新預設內容，不覆蓋手機上已有的資料 */
       return Object.assign(seed(),o);
     }}}catch(e){}
   return seed();
@@ -310,7 +327,7 @@ function save(){
   clearTimeout(saveT);
   saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},120);
 }
-var VIEW="days", DAY=null, SUB="plan", editing=false, lightbox=null, importMsg="";
+var VIEW="days", DAY=null, SUB="plan", editing=false, packEditing=false, lightbox=null, importMsg="";
 (function parseHash(){
   var h=(location.hash||"").slice(1);
   if(h==="pack"||h==="more") VIEW=h;
@@ -419,7 +436,7 @@ function addDayPhotos(date,files){
     return shrink(f,1280).then(function(b){var id="p"+uid(); return putPhoto(id,b).then(function(){o.photos.push(id)})});
   })).then(function(){save();render();toast("已加入 "+arr.length+" 張照片")});
 }
-var TYPE_NAME={set:"套裝",top:"上衣",bottom:"下半身"};
+var TYPE_NAME={set:"套裝",top:"上衣",bottom:"下半身",bset:"寶寶套裝",btop:"寶寶上衣",bbottom:"寶寶下半身"};
 function addCloset(type,date,files){
   var arr=Array.prototype.slice.call(files), firstId=null;
   Promise.all(arr.map(function(f){
@@ -509,7 +526,19 @@ var PSLOTS=[["bfast","早餐","one","餐廳或想吃的東西"],["am","早上","
 var MV_SLOTS=[["lines","待安排"],["bfast","早餐"],["am","早上"],["lunch","午餐"],["pm","下午"],["dinner","晚餐"],["eve","晚上"]];
 var MV_LABEL={lines:"待安排",bfast:"早餐",am:"早上",lunch:"午餐",pm:"下午",dinner:"晚餐",eve:"晚上"};
 function normDay(o){["bfast","am","lunch","pm","dinner","eve","lines"].forEach(function(k){var v=o[k];if(typeof v==="string")o[k]=v?[v]:[];else if(!Array.isArray(v))o[k]=[]})}
+function rvRow(slot,i,text){
+  var o=S.days[DAY], r=(o.rv&&o.rv[text])||{done:false,time:""};
+  var h='<div class="rv"><button class="rvb'+(r.done?" on":"")+'" data-act="rv-tog" data-slot="'+slot+'" data-i="'+i+'">'+(r.done?"✓ 已完成訂位":"☐ 是否完成訂位")+'</button>';
+  if(editing) h+='<input data-rvt="1" data-slot="'+slot+'" data-i="'+i+'" value="'+esc(r.time||"")+'" placeholder="訂位時間 例 18:00" aria-label="訂位時間">';
+  else if(r.time) h+='<span>訂位時間 '+esc(r.time)+'</span>';
+  return h+'</div>';
+}
 function itemRow(slot,i,text){
+  var h=itemRowCore(slot,i,text);
+  if(slot==="bfast"||slot==="lunch"||slot==="dinner") h+=rvRow(slot,i,text);
+  return h;
+}
+function itemRowCore(slot,i,text){
   if(!editing) return '<div class="itrow"><div class="itt">'+esc(text)+'</div></div>';
   var body=editing
     ? '<textarea class="itx" rows="1" data-it="'+slot+'" data-i="'+i+'" aria-label="項目內容">'+esc(text)+'</textarea>'
@@ -529,7 +558,7 @@ function slotBlock(k,label,meal,o){
     if(!editing) return '<div class="slotrow mini"><span class="slabel">'+label+'</span><span class="muted">未安排</span></div>';
     return '<div class="slotrow mini"><span class="slabel">'+label+'</span><button class="btn sm" data-act="slot-open" data-slot="'+k+'">＋ 新增</button></div>';
   }
-  var h='<div class="slotrow'+(meal?" meal":"")+'"><div class="slabel">'+label+'</div><div class="sbody">';
+  var h='<div class="slotrow'+(meal?" meal":(k==="lines"?"":" act"))+'"><div class="slabel">'+label+'</div><div class="sbody">';
   items.forEach(function(tx,i){h+=itemRow(k,i,tx)});
   if(editing) h+=addRow(k,items.length?"再新增一項":"輸入後按＋");
   return h+'</div></div>';
@@ -537,6 +566,12 @@ function slotBlock(k,label,meal,o){
 function dayPlan(o){
   normDay(o);
   var h='<article class="card" style="--c:'+colorOn(DAY)+'">';
+  var ds0=days(), fl=(DAY===ds0[0])?"去程班機":((DAY===ds0[ds0.length-1]&&ds0.length>1)?"回程班機":"");
+  if(fl){
+    var f0=o.flight||{no:"",time:""};
+    if(editing) h+='<div class="fbox"><b>✈ '+fl+'</b><div class="frow"><input data-f="flight" data-k="no" value="'+esc(f0.no)+'" placeholder="班機號碼" aria-label="班機號碼"><input data-f="flight" data-k="time" value="'+esc(f0.time)+'" placeholder="時間 例 11:30 → 15:55" aria-label="時間"></div></div>';
+    else h+='<div class="fbox"><b>✈ '+fl+'</b>　'+((f0.no||f0.time)?esc(f0.no)+(f0.no&&f0.time?"　":"")+esc(f0.time):'<span class="muted">尚未填寫，按「修改」輸入</span>')+'</div>';
+  }
   if(editing){
     h+='<label class="fld"><span>地點（跨城市可寫「東京 → 伊豆」）</span><input data-f="day" data-k="city" value="'+esc(o.city)+'"></label>'+
        '<label class="fld"><span>當晚住宿</span><input data-f="day" data-k="hotel" value="'+esc(o.hotel)+'"></label>';
@@ -559,7 +594,7 @@ function dayPlan(o){
 }
 function slotView(type){
   var o=S.outfits[DAY]||{}, sel=o[type]||"", items=S.closet.filter(function(c){return c.type===type});
-  var h='<section class="slot"><h3>'+(type==="set"?"套裝（不分上下身）":TYPE_NAME[type])+'</h3><div class="pickrow"><select class="sel" data-sel="'+type+'" aria-label="選擇'+TYPE_NAME[type]+'"><option value="">'+(items.length?"請選擇":"還沒有照片，先上傳")+'</option>';
+  var h='<section class="slot"><h3>'+((type==="set"||type==="bset")?"套裝（不分上下身）":TYPE_NAME[type])+'</h3><div class="pickrow"><select class="sel" data-sel="'+type+'" aria-label="選擇'+TYPE_NAME[type]+'"><option value="">'+(items.length?"請選擇":"還沒有照片，先上傳")+'</option>';
   items.forEach(function(c){h+='<option value="'+c.id+'"'+(c.id===sel?" selected":"")+'>'+esc(c.name)+'</option>'});
   h+='</select><label class="addp btnlike">＋ 上傳<input type="file" accept="image/*" multiple data-up="closet" data-type="'+type+'" data-d="'+DAY+'"></label></div>';
   var c=sel&&closetItem(sel);
@@ -572,36 +607,47 @@ function dayOutfit(){
   var ds=days(), i=ds.indexOf(DAY), o=S.outfits[DAY]||{};
   var h='<article class="card" style="--c:'+colorOn(DAY)+'">';
   hintsOn(DAY).forEach(function(x){h+='<span class="tag">'+esc(x)+'</span>'});
-  h+=slotView("set");
+  h+='<div class="who">我的穿搭</div>'+slotView("set");
   if(!o.set) h+=slotView("top")+slotView("bottom"); else h+='<p class="hint">已選套裝，不需要再選上衣和下半身。</p>';
+  h+='<div class="who">寶寶的穿搭</div>'+slotView("bset");
+  if(!o.bset) h+=slotView("btop")+slotView("bbottom"); else h+='<p class="hint">已選套裝，不需要再選上衣和下半身。</p>';
   h+='<label class="fld"><span>備註</span><input data-f="out" data-k="note" value="'+esc(o.note||"")+'" placeholder="例如 氣溫、要走很多路"></label>';
   if(i>0) h+='<div class="actions"><button class="btn sm" data-act="copy-prev" data-p="'+ds[i-1]+'">複製前一天的搭配</button><button class="btn sm" data-act="clear-out">清除這天</button></div>';
   return h+'</article>';
 }
 
 function packView(){
-  var tot=0,done=0;
+  var tot=0,done=0,E=packEditing;
   S.pack.forEach(function(c){c.items.forEach(function(i){tot++;if(i.done)done++})});
   var pct=tot?Math.round(done/tot*100):0;
-  var h='<div class="sec-head"><h2>出國必備品</h2>'+(tot?'<button class="btn sm" data-act="pack-reset" data-confirm="1">取消全部勾選</button>':'')+'</div>';
-  h+='<p class="hint">行前要準備好的東西，準備好就打勾。</p>';
+  var h='<div class="sec-head"><h2>出國必備品</h2><button class="btn sm'+(E?" primary":"")+'" data-act="'+(E?"pack-done":"pack-edit")+'">'+(E?"儲存":"修改")+'</button></div>';
+  h+='<p class="hint">'+(E?'修改中：可以新增、改名、刪除項目，完成後按右上角「儲存」。':'準備好就點一下打勾。要新增或刪除項目，請先按右上角「修改」。')+'</p>';
   if(tot) h+='<div class="prog"><div class="row1"><span>已準備</span><span><b>'+done+'</b> / '+tot+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
-  if(!S.pack.length) h+='<div class="empty">清單還是空的。可以在下方貼上整份清單，或自己新增分類和項目。</div>';
+  if(E&&tot) h+='<div class="actions" style="margin:0 0 12px"><button class="btn sm" data-act="pack-reset" data-confirm="1">取消全部勾選</button></div>';
+  if(!S.pack.length) h+='<div class="empty">清單還是空的。'+(E?'可以在下方貼上整份清單，或自己新增分類和項目。':'按右上角「修改」開始新增。')+'</div>';
   S.pack.forEach(function(c){
     var d=c.items.filter(function(i){return i.done}).length;
-    h+='<section class="cat"><button class="cat-h" data-act="cat-toggle" data-c="'+c.id+'"><strong>'+esc(c.name)+'</strong><span>'+d+' / '+c.items.length+(c.open?"　▾":"　▸")+'</span></button>';
-    if(c.open){
+    if(E) h+='<section class="cat"><div class="cat-h edit"><input data-f="pcat" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="分類名稱"></div>';
+    else h+='<section class="cat"><button class="cat-h" data-act="cat-toggle" data-c="'+c.id+'"><strong>'+esc(c.name)+'</strong><span>'+d+' / '+c.items.length+(c.open?"　▾":"　▸")+'</span></button>';
+    if(E||c.open){
       h+='<div class="cat-b">';
       c.items.forEach(function(i){
-        h+='<div class="item'+(i.done?" done":"")+'" data-act="tog" data-c="'+c.id+'" data-i="'+i.id+'"><span class="chk">✓</span><span class="t">'+esc(i.t)+'</span><button class="x" data-act="item-del" data-c="'+c.id+'" data-i="'+i.id+'" aria-label="刪除項目">×</button></div>';
+        if(E) h+='<div class="item edit"><input class="itx" data-f="pitem" data-c="'+c.id+'" data-i="'+i.id+'" value="'+esc(i.t)+'" aria-label="項目名稱"><button class="x" data-act="item-del" data-c="'+c.id+'" data-i="'+i.id+'" aria-label="刪除項目">×</button></div>';
+        else h+='<div class="item'+(i.done?" done":"")+'" data-act="tog" data-c="'+c.id+'" data-i="'+i.id+'"><span class="chk">✓</span><span class="t">'+esc(i.t)+'</span></div>';
       });
-      h+='<div class="add"><input data-newitem="'+c.id+'" placeholder="新增項目" enterkeyhint="done"><button class="btn sm primary" data-act="item-add" data-c="'+c.id+'">加入</button></div>';
-      h+='<div class="actions"><button class="btn sm danger" data-act="cat-del" data-c="'+c.id+'" data-confirm="1">刪除「'+esc(c.name)+'」整類</button></div></div>';
+      if(E){
+        h+='<div class="add"><input data-newitem="'+c.id+'" placeholder="新增項目" enterkeyhint="done"><button class="btn sm primary" data-act="item-add" data-c="'+c.id+'">加入</button></div>';
+        h+='<div class="actions"><button class="btn sm danger" data-act="cat-del" data-c="'+c.id+'" data-confirm="1">刪除「'+esc(c.name)+'」整類</button></div>';
+      }
+      h+='</div>';
     }
     h+='</section>';
   });
-  h+='<div class="add" style="margin:4px 0 12px"><input id="newcat" placeholder="新增分類（例如：證件）" enterkeyhint="done"><button class="btn primary sm" data-act="cat-add">新增</button></div>';
-  h+='<div class="box"><details class="fold"'+(S.pack.length?"":" open")+'><summary>貼上整份清單</summary><p>一行一個項目。分類名稱請單獨一行，並以「：」結尾，或開頭加「#」。</p><textarea class="imp" id="bulk" placeholder="證件：&#10;護照&#10;駕照&#10;#電子用品&#10;充電線"></textarea><div class="actions"><button class="btn primary sm" data-act="bulk-add">加入清單</button></div></details></div>';
+  if(E){
+    h+='<div class="add" style="margin:4px 0 12px"><input id="newcat" placeholder="新增分類（例如：證件）" enterkeyhint="done"><button class="btn primary sm" data-act="cat-add">新增</button></div>';
+    h+='<div class="box"><details class="fold"'+(S.pack.length?"":" open")+'><summary>貼上整份清單</summary><p>一行一個項目。分類名稱請單獨一行，並以「：」結尾，或開頭加「#」。</p><textarea class="imp" id="bulk" placeholder="證件：&#10;護照&#10;駕照&#10;#電子用品&#10;充電線"></textarea><div class="actions"><button class="btn primary sm" data-act="bulk-add">加入清單</button></div></details></div>';
+    h+='<div class="actions"><button class="btn primary" data-act="pack-done">儲存</button></div>';
+  }
   return h;
 }
 
@@ -611,7 +657,7 @@ function moreView(){
   if(!S.closet.length) h+='<p>還沒有照片。在每天的「穿搭」上傳之後，會集中在這裡，方便改名和刪除。</p>';
   else{
     h+='<p>改名後，每天穿搭的下拉選單會跟著更新。</p>';
-    ["set","top","bottom"].forEach(function(type){
+    ["set","top","bottom","bset","btop","bbottom"].forEach(function(type){
       var items=S.closet.filter(function(c){return c.type===type});
       if(!items.length) return;
       h+='<div style="font-weight:700;margin:10px 0 2px">'+TYPE_NAME[type]+'</div>';
@@ -666,7 +712,7 @@ function render(){
   hydrate(document);
   autosizeAll();
 }
-function go(v,d){VIEW=v; if(d) DAY=d; editing=false; setRoute(); render(); window.scrollTo(0,0)}
+function go(v,d){VIEW=v; if(d) DAY=d; editing=false; packEditing=false; setRoute(); render(); window.scrollTo(0,0)}
 
 /* ---------- events ---------- */
 var armT=null;
@@ -694,6 +740,10 @@ document.addEventListener("click",function(e){
     if(sl!=="lines"){oo.lines.push(txt); toast("已退回待安排",true)} else toast("已刪除",true);
     save(); render(); return;
   }
+  if(a==="rv-tog"){
+    var ro=S.days[DAY], rt=ro[el.dataset.slot][+el.dataset.i]; ro.rv=ro.rv||{};
+    var rr=ro.rv[rt]=ro.rv[rt]||{done:false,time:""}; rr.done=!rr.done; save(); render(); return;
+  }
   if(a==="it-add"){addIt(el.dataset.slot); return}
   if(a==="slot-open"){openSlots[DAY+":"+el.dataset.slot]=true; render(); var ai=document.querySelector('[data-addin="'+el.dataset.slot+'"]'); if(ai) ai.focus(); return}
   if(a==="undo"){var us=undoStack.pop(); if(us){S.days=JSON.parse(us); save(); render(); toast("已復原")} else $("#toast").hidden=true; return}
@@ -716,16 +766,18 @@ document.addEventListener("click",function(e){
   }
   if(a==="copy-prev"){
     var p=S.outfits[el.dataset.p]||{}, cur=S.outfits[DAY]=S.outfits[DAY]||{};
-    cur.set=p.set||""; cur.top=p.top||""; cur.bottom=p.bottom||""; save(); render(); toast("已複製前一天的搭配"); return;
+    cur.set=p.set||""; cur.top=p.top||""; cur.bottom=p.bottom||""; cur.bset=p.bset||""; cur.btop=p.btop||""; cur.bbottom=p.bbottom||""; save(); render(); toast("已複製前一天的搭配"); return;
   }
   if(a==="clear-out"){delete S.outfits[DAY]; save(); render(); return}
   if(a==="closet-del"){
     var c=closetItem(el.dataset.id);
     if(c) delPhoto(c.photo);
     S.closet=S.closet.filter(function(x){return x.id!==el.dataset.id});
-    Object.keys(S.outfits).forEach(function(d){var o=S.outfits[d]; if(o.set===el.dataset.id) o.set=""; if(o.top===el.dataset.id) o.top=""; if(o.bottom===el.dataset.id) o.bottom="";});
+    Object.keys(S.outfits).forEach(function(d){var o=S.outfits[d]; ["set","top","bottom","bset","btop","bbottom"].forEach(function(k){if(o[k]===el.dataset.id) o[k]=""});});
     save(); render(); return;
   }
+  if(a==="pack-edit"){packEditing=true; render(); return}
+  if(a==="pack-done"){packEditing=false; save(); render(); toast("已儲存"); window.scrollTo(0,0); return}
   if(a==="cat-toggle"){var cc=S.pack.find(function(x){return x.id===el.dataset.c}); cc.open=!cc.open; save(); render(); return}
   if(a==="tog"){
     var c2=S.pack.find(function(x){return x.id===el.dataset.c}), it=c2.items.find(function(x){return x.id===el.dataset.i});
@@ -785,8 +837,12 @@ document.addEventListener("keydown",function(e){
 });
 document.addEventListener("input",function(e){
   var t=e.target, f=t.dataset&&t.dataset.f;
-  if(t.dataset&&t.dataset.it!==undefined){ var od=S.days[DAY]; if(od&&od[t.dataset.it]) od[t.dataset.it][+t.dataset.i]=t.value; if(t.tagName==="TEXTAREA") autosize(t); save(); return; }
+  if(t.dataset&&t.dataset.rvt){var o3=S.days[DAY], tx=o3&&o3[t.dataset.slot]&&o3[t.dataset.slot][+t.dataset.i]; if(tx!=null){o3.rv=o3.rv||{}; (o3.rv[tx]=o3.rv[tx]||{done:false,time:""}).time=t.value; save()} return;}
+  if(t.dataset&&t.dataset.it!==undefined){ var od=S.days[DAY]; if(od&&od[t.dataset.it]){var ot=od[t.dataset.it][+t.dataset.i]; if(od.rv&&od.rv[ot]&&t.value&&ot!==t.value){od.rv[t.value]=od.rv[ot]; delete od.rv[ot]} od[t.dataset.it][+t.dataset.i]=t.value;} if(t.tagName==="TEXTAREA") autosize(t); save(); return; }
   if(!f) return;
+  if(f==="flight"){var fo=S.days[DAY]; if(!fo) return; fo.flight=fo.flight||{no:"",time:""}; fo.flight[t.dataset.k]=t.value; save(); return}
+  if(f==="pitem"){var pc=S.pack.find(function(x){return x.id===t.dataset.c}), pi=pc&&pc.items.find(function(x){return x.id===t.dataset.i}); if(pi) pi.t=t.value; save(); return}
+  if(f==="pcat"){var pc2=S.pack.find(function(x){return x.id===t.dataset.c}); if(pc2) pc2.name=t.value; save(); return}
   if(f==="day"){
     var o=S.days[DAY]; if(!o) return;
     if(["lines","am","pm","eve"].indexOf(t.dataset.k)>=0) o[t.dataset.k]=t.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
@@ -851,7 +907,7 @@ function moveItem(slot,i,val){
   var o=S.days[DAY]; normDay(o); if(!o[slot]||i<0||i>=o[slot].length) return;
   snap(); var txt=o[slot].splice(i,1)[0], k=val.indexOf(":"), kind=val.slice(0,k), dest=val.slice(k+1);
   if(kind==="slot"&&o[dest]){o[dest].push(txt);toast("已移到"+MV_LABEL[dest],true)}
-  else if(kind==="day"&&S.days[dest]){normDay(S.days[dest]);S.days[dest].lines.push(txt);toast("已移到 "+md(dest)+" 的待安排",true)}
+  else if(kind==="day"&&S.days[dest]){normDay(S.days[dest]);S.days[dest].lines.push(txt); if(o.rv&&o.rv[txt]){var dd=S.days[dest]; dd.rv=dd.rv||{}; dd.rv[txt]=o.rv[txt]; delete o.rv[txt]}toast("已移到 "+md(dest)+" 的待安排",true)}
   else o[slot].splice(i,0,txt);
   save(); render();
 }
