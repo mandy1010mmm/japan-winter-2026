@@ -1175,7 +1175,8 @@ function seedInfos(){
     if(has&&x.link&&S.seeded.indexOf("lk:"+x.id)<0){ var ex=S.infos.find(function(i){return i.id===x.id}); S.seeded.push("lk:"+x.id); changed=true; if(ex&&!ex.link){ ex.link=x.link; ex.linkLabel=x.linkLabel||"開啟連結" } }
     urls.set(x.photo,x.data);
     return getPhoto(x.photo).then(function(b){ if(!b) return putPhoto(x.photo,b64blob(x.data)); }).then(function(){
-      if(!was){ S.seeded.push(x.id); changed=true; if(!has) S.infos.unshift({id:x.id,photo:x.photo,title:x.title,note:x.note,link:x.link||"",linkLabel:x.linkLabel||""}); if(S.infoTopics.indexOf(x.title)<0) S.infoTopics.unshift(x.title); }
+      S.seeded=S.seeded||[]; S.infos=S.infos||[]; S.infoTopics=S.infoTopics||[];
+      if(!was&&S.seeded.indexOf(x.id)<0){ S.seeded.push(x.id); changed=true; if(!S.infos.some(function(i){return i.id===x.id})) S.infos.unshift({id:x.id,photo:x.photo,title:x.title,note:x.note,link:x.link||"",linkLabel:x.linkLabel||""}); if(S.infoTopics.indexOf(x.title)<0) S.infoTopics.unshift(x.title); }
     });
   })).then(function(){ if(changed) save(); render(); });
 }
@@ -1245,6 +1246,7 @@ function importBackup(){
 }
 
 /* ---------- cloud sync (REST) ---------- */
+var BUILD="2026-12-15 · v28";
 var FB={key:"AIzaSyD6ZlUs_TEwE0ELHBj40x_MTVLPFFBJBj4",db:"https://japan-winter-a7cf7-default-rtdb.asia-southeast1.firebasedatabase.app",code:"jw26-h7k3q9x4mt"};
 var AK="jw-auth-"+TRIP_ID, LPK="jw-lastpush-"+TRIP_ID, authO=null, idTok="", idExp=0, syncMsg="", lastTs=0, pushT=null, pulling=false;
 try{authO=JSON.parse(localStorage.getItem(AK)||"null")}catch(e){}
@@ -1278,7 +1280,7 @@ function cloudPull(){
     pulling=false;
     if(!j||!j.data){setSync("雲端還沒有資料"); return}
     if(j.ts===lastTs){setSync("已是最新 "+hm(j.ts)); return}
-    applyCloud(j); setSync("已同步 "+hm(j.ts)); render();
+    applyCloud(j); setSync("已同步 "+hm(j.ts)); render(); seedInfos();
   }).catch(function(){pulling=false; setSync("目前無法連線，顯示上次的內容")});
 }
 function syncBox(){
@@ -1289,6 +1291,7 @@ function syncBox(){
     h+='<p>這支手機是唯讀，內容會自動從雲端更新。</p><div class="syncmsg" id="syncmsg">'+esc(syncMsg||"")+'</div><div class="actions" style="margin-top:0"><button class="btn sm" data-act="sync-pull">立即更新</button></div>';
     h+='<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--sub);font-size:14px">本人登入編輯</summary><label class="fld"><input id="lg-email" type="email" autocomplete="username" placeholder="email"></label><label class="fld"><input id="lg-pw" type="password" autocomplete="current-password" placeholder="密碼"></label><div class="actions"><button class="btn primary sm" data-act="sync-login">登入</button></div></details>';
   }
+  h+='<p class="syncmsg">網頁版本：'+BUILD+'</p>';
   return h+'</div>';
 }
 function doLogin(){
