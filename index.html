@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EDF1F3; --card:#FFFFFF; --ink:#18232E; --sub:#5B6B79; --line:#D5DDE2;
@@ -262,6 +264,100 @@ details.cg summary{font-size:17px}
 body.ro [data-act="day-edit"],body.ro [data-act="info-edit"],body.ro [data-act="pack-edit"],body.ro [data-act="day-add"],body.ro [data-act="day-unlock"],body.ro [data-act="topic-add"],body.ro #newtopic,body.ro [data-act="copy-prev"],body.ro [data-act="slot-open"],body.ro .addp,body.ro label:has(>input[type=file]){display:none!important}
 .ilink{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:12px;background:var(--band);color:var(--on-band);font-weight:700;font-size:14px;text-decoration:none}
 .syncmsg{font-size:13px;color:var(--sub);margin:6px 0}
+
+/* ===== cute theme（可愛風）===== */
+html:root:root:root{
+  --bg:#FBF7EE; --card:#FFFFFF; --ink:#3B2F2F; --sub:#8C7B72; --line:#EADFD2;
+  --accent:#F28B7F; --accent-soft:#FDE4DF; --on-accent:#3B2F2F; --acc-ink:#C9503F;
+  --band:#FFFFFF; --on-band:#3B2F2F; --band-sub:#8C7B72;
+  --danger:#D9534F; --field:#FFF9EF; --yel:#FFEAA8; --blue:#D2EAF7;
+  --mint:#BFE3C2; --pink:#F9D6D1; --peach:#FCEBDD;
+  --round:"Chiron GoRound TC","Huninn","Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:var(--round); --sans:var(--round); color-scheme:light;
+}
+body{background:var(--bg);font-weight:500;padding-bottom:118px}
+button,input,textarea,select{font-family:var(--round)}
+h1,h2,h3{font-weight:800}
+/* header */
+.hero{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:30px;margin:12px 12px 0;padding:16px 14px 12px}
+.hero h1{font-size:26px;font-weight:800}
+.hero .range{color:var(--sub);font-weight:600}
+.hero .route{color:var(--ink);opacity:1;font-weight:600}
+.count{width:84px;height:84px;border:3px solid var(--ink);border-radius:50%;background:var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;flex:none}
+.count b{font-size:28px;font-weight:800}
+.count span{font-size:11px;color:var(--ink);font-weight:700;padding:0 4px}
+.strip{gap:8px;padding:14px 2px 6px}
+.cell{width:54px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:0;padding:7px 0 8px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:inset 0 -7px 0 var(--c,#ccc);min-height:64px}
+.cell b{font-size:15px;font-weight:800;margin-bottom:6px}
+.cell small{color:var(--sub);font-weight:700;font-size:12px;padding:0}
+.cell.today{background:var(--mint)}
+.cell.sel{background:var(--accent);color:var(--ink)}
+.cell.sel small{color:var(--ink)}
+/* buttons */
+.btn{border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:800;padding:7px 16px}
+.btn.primary{background:var(--accent);color:var(--ink);border-color:var(--ink)}
+.btn.danger{background:var(--pink);color:var(--ink)}
+.btn.sm{padding:5px 13px}
+.nav,.pn{border:2.5px solid var(--ink);background:#fff;font-weight:800}
+.pn{border-radius:18px}
+.rvb{border:2.5px solid var(--ink);font-weight:700}
+.rvb.on{background:var(--accent);color:var(--ink);border-color:var(--ink)}
+/* cards */
+.dcard,.card,.box,.cat,.prog,.itopic,.icard,.empty{background:#fff;border:2.5px solid var(--ink);border-radius:26px}
+.dcard,.card{border-left:2.5px solid var(--ink);box-shadow:inset 9px 0 0 var(--c,var(--mint))}
+.dcard{padding:13px 14px 13px 22px}
+.card{padding:14px 14px 12px 22px}
+.empty{border-style:dashed;background:transparent}
+.dcard .dn{font-weight:800}
+.dcard .city{font-weight:800}
+.mini span,.thumb,.ithumb{border:2px solid var(--ink);border-radius:14px}
+.today-dot{background:var(--accent);color:var(--ink);border:2px solid var(--ink);border-radius:99px;font-weight:800;padding:0 7px}
+.segc{border:2.5px solid var(--ink);border-radius:22px;background:#fff;padding:4px}
+.segc button{border-radius:16px;font-weight:700;color:var(--sub)}
+.segc button.on{background:var(--accent);color:var(--ink);font-weight:800}
+.slabel,.who,.rvd summary,.itopic summary::before{color:var(--acc-ink)}
+.slotrow.meal,.slotrow.act{border:2px solid var(--ink);border-radius:20px;padding:11px 12px}
+.slotrow.mini{border:0}
+.itt::before{color:var(--acc-ink)}
+.mapb{border:2.5px solid var(--ink);color:var(--ink);background:#fff;font-weight:800;padding:2px 11px 2px 7px}
+.mapb svg{stroke:var(--acc-ink)}
+.rvtag{border:2px solid #C62828;border-radius:99px;padding:0 9px;font-weight:800}
+.hotel{border-top:2px dashed var(--line)}
+.lines li,.slotrow,.item,.crow{border-top-color:var(--line)}
+.tag{background:var(--accent-soft);color:var(--acc-ink);border-radius:99px;font-weight:700}
+/* fields */
+.fld input,.fld textarea,.add input,.imp,.sel,.inin,.crow input,.frow input,.rv input,.cat-h.edit input,.assign{border:2px solid var(--ink);border-radius:16px;background:#fff}
+.itx:focus{border-color:var(--ink);background:#fff}
+.itx.add{border:2px dashed var(--sub)}
+.addp{border:2px dashed var(--sub);border-radius:18px}
+.addp.btnlike{border:2.5px solid var(--ink);color:var(--ink);background:var(--yel);font-weight:800;border-radius:99px}
+.fbox{background:var(--accent-soft);border:2px solid var(--ink);border-radius:18px}
+/* packing */
+.bar{height:16px;background:#fff;border:2.5px solid var(--ink);border-radius:99px}
+.bar i{background:var(--mint);border-radius:99px}
+.chk{border:2.5px solid var(--ink);border-radius:10px;background:#fff}
+.item.done .chk{background:var(--mint);border-color:var(--ink);color:var(--ink)}
+.cat-h strong{font-weight:800}
+details.cg{border-top:2px dashed var(--line)}
+/* tab bar（浮動圓角）*/
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--peach);border:3px solid var(--ink);border-radius:36px;padding:6px 6px 6px}
+.tabs .in{max-width:none}
+.tab{padding:2px 0;gap:3px;color:var(--ink);font-weight:800;font-size:12px}
+.tab svg{width:46px;height:46px;padding:10px;border:2.5px solid var(--ink);border-radius:16px;background:var(--yel);stroke-width:2;transition:transform .15s}
+.tab:nth-child(2) svg{background:var(--mint)}
+.tab:nth-child(3) svg{background:var(--blue)}
+.tab:nth-child(4) svg{background:var(--pink)}
+.tab.on{color:var(--ink)}
+.tab.on svg{background:var(--accent);transform:scale(1.14) translateY(-3px)}
+.toast{bottom:calc(112px + env(safe-area-inset-bottom,0px));border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:800}
+.ilink{background:var(--accent);color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;font-weight:800;padding:8px 16px}
+.robar{color:var(--sub);font-weight:700}
+.lb img{border:3px solid #fff}
+:focus-visible{outline:3px solid var(--acc-ink)}
+@supports (color:color-mix(in srgb,red 50%,white)){
+  .cell{box-shadow:inset 0 -7px 0 color-mix(in srgb,var(--c,#ccc) 45%,#fff)}
+  .dcard,.card{box-shadow:inset 9px 0 0 color-mix(in srgb,var(--c,#9c9) 45%,#fff)}
+}
 </style>
 </head>
 <body>
@@ -1246,7 +1342,7 @@ function importBackup(){
 }
 
 /* ---------- cloud sync (REST) ---------- */
-var BUILD="2026-12-15 · v28";
+var BUILD="2026-12-18 · v29 可愛風";
 var FB={key:"AIzaSyD6ZlUs_TEwE0ELHBj40x_MTVLPFFBJBj4",db:"https://japan-winter-a7cf7-default-rtdb.asia-southeast1.firebasedatabase.app",code:"jw26-h7k3q9x4mt"};
 var AK="jw-auth-"+TRIP_ID, LPK="jw-lastpush-"+TRIP_ID, authO=null, idTok="", idExp=0, syncMsg="", lastTs=0, pushT=null, pulling=false;
 try{authO=JSON.parse(localStorage.getItem(AK)||"null")}catch(e){}
